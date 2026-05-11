@@ -1,0 +1,8 @@
+{
+  "pgn.Alert.closeLabel": "忽略",
+  "pgn.DataTable.ExpandAll.collapseAllLabel": "折叠全部",
+  "pgn.DataTable.ExpandAll.expandAllLabel": "展开全部",
+  "pgn.DataTable.filtersDropdownTitle": "筛选器",
+  "pgn.Dropzone.UploadProgress.cancelLabel": "取消",
+  "pgn.Toast.closeLabel": "关闭"
+}

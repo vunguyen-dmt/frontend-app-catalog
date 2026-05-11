@@ -1,0 +1,8 @@
+{
+  "pgn.Alert.closeLabel": "Închide",
+  "pgn.DataTable.ExpandAll.collapseAllLabel": "Restrânge conținutul",
+  "pgn.DataTable.ExpandAll.expandAllLabel": "Extinde conținutul",
+  "pgn.DataTable.filtersDropdownTitle": "Filtre",
+  "pgn.Dropzone.UploadProgress.cancelLabel": "Anulează",
+  "pgn.Toast.closeLabel": "Închideți"
+}

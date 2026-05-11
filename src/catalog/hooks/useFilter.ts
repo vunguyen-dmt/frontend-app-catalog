@@ -4,22 +4,11 @@ import { DEFAULT_PAGE_SIZE, DEFAULT_PAGE_INDEX } from '@src/data/course-list-sea
 import type { DataTableFilter, DataTableParams } from '@src/data/course-list-search/types';
 import { compareFilters } from '../utils';
 
-const INITIAL_FILTER_STATE = {
-  previousFilters: null as any[] | Record<string, any> | null,
-  isFilterChangeInProgress: false,
-};
-
-/**
- * Custom hook for managing filter state and handling filter changes in the catalog.
- *
- * This hook provides functionality to:
- * - Track previous filter state to detect changes
- * - Prevent duplicate API calls during filter transitions
- * - Reset pagination when filters change
- * - Handle filter change progress state
- */
-export const useFilter = () => {
-  const [filterState, setFilterState] = useState(INITIAL_FILTER_STATE);
+export const useFilter = (initialFilters?: DataTableFilter[]) => {
+  const [filterState, setFilterState] = useState({
+    previousFilters: (initialFilters?.length ? initialFilters : null) as any[] | Record<string, any> | null,
+    isFilterChangeInProgress: false,
+  });
 
   /**
    * Resets the filter change progress flag.

@@ -30,6 +30,9 @@ export interface CourseListSearchResponse {
       terms: {
         [key: string]: number;
       };
+      terms_mapping?: {
+        [key: string]: string[];
+      };
       total: number;
       other: number;
     };
@@ -41,6 +44,9 @@ export interface Aggregations {
   [key: string]: {
     terms: {
       [key: string]: number;
+    };
+    terms_mapping?: {
+      [key: string]: string[];
     };
   };
 }

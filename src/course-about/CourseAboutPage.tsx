@@ -7,6 +7,7 @@ import { getConfig } from '@edx/frontend-platform';
 import { useIntl } from '@edx/frontend-platform/i18n';
 
 import { Loading, Head } from '@src/generic';
+import { CATALOG_PREFIX_PATTERN } from '@src/constants';
 import CourseAboutIntroSlot from '@src/plugin-slots/CourseAboutIntroSlot';
 import CourseAboutCourseMediaSlot from '@src/plugin-slots/CourseAboutCourseMediaSlot';
 import CourseAboutOverviewSlot from '@src/plugin-slots/CourseAboutOverviewSlot';
@@ -45,7 +46,7 @@ const CourseAboutPage = () => {
 
   return (
     <>
-      <Head title={courseAboutData?.name || ''} />
+      <Head title={courseAboutData?.name?.replace(CATALOG_PREFIX_PATTERN, '') || ''} />
       <Container fluid={false} size="xl" className="py-5.5">
         <Layout {...GRID_LAYOUT}>
           <Layout.Element>

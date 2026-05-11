@@ -13,7 +13,7 @@ import type { UseSearchProps } from './types';
  * - Track initialization state to prevent duplicate API calls
  */
 export const useSearch = ({
-  fetchData, isFetching, searchParams, setSearchParams,
+  fetchData, isFetching, searchParams, setSearchParams, skipInitialFetch = false,
 }: UseSearchProps) => {
   const [searchString, setSearchString] = useState('');
 
@@ -53,7 +53,7 @@ export const useSearch = ({
 
     if (urlSearchQuery && !searchString) {
       setSearchString(urlSearchQuery);
-      if (!isFetching) {
+      if (!isFetching && !skipInitialFetch) {
         fetchData({
           pageIndex: DEFAULT_PAGE_INDEX,
           pageSize: DEFAULT_PAGE_SIZE,

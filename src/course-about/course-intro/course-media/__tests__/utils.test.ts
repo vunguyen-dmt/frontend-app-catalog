@@ -1,7 +1,48 @@
 import { mockCourseAboutResponse } from '@src/__mocks__';
-import { extractYouTubeVideoId, getMediaUris } from '../utils';
+import { extractVideoFromOverview, extractYouTubeVideoId, getMediaUris } from '../utils';
 
 describe('Course Media Utils', () => {
+  describe('extractVideoFromOverview', () => {
+    it('extracts video from hidden info element', () => {
+      const overview = '<div>content</div><p class="course-about-hidden-info d-none">{ "video": "https://cdn.example.com/video.mp4", "videoType": "video/mp4" }</p>';
+      expect(extractVideoFromOverview(overview)).toEqual({
+        url: 'https://cdn.example.com/video.mp4',
+        type: 'video/mp4',
+      });
+    });
+
+    it('extracts video from any tag with the class', () => {
+      const overview = '<div class="course-about-hidden-info">{ "video": "https://cdn.example.com/video.mp4", "videoType": "video/mp4" }</div>';
+      expect(extractVideoFromOverview(overview)).toEqual({
+        url: 'https://cdn.example.com/video.mp4',
+        type: 'video/mp4',
+      });
+    });
+
+    it('returns null when hidden info element is missing', () => {
+      expect(extractVideoFromOverview('<div>no hidden info</div>')).toBeNull();
+    });
+
+    it('returns null when inner HTML is not valid JSON', () => {
+      const overview = '<p class="course-about-hidden-info">not json</p>';
+      expect(extractVideoFromOverview(overview)).toBeNull();
+    });
+
+    it('returns null when JSON is missing video field', () => {
+      const overview = '<p class="course-about-hidden-info">{ "videoType": "video/mp4" }</p>';
+      expect(extractVideoFromOverview(overview)).toBeNull();
+    });
+
+    it('returns null when JSON is missing videoType field', () => {
+      const overview = '<p class="course-about-hidden-info">{ "video": "https://cdn.example.com/video.mp4" }</p>';
+      expect(extractVideoFromOverview(overview)).toBeNull();
+    });
+
+    it('returns null for empty overview', () => {
+      expect(extractVideoFromOverview('')).toBeNull();
+    });
+  });
+
   describe('extractYouTubeVideoId', () => {
     it('extracts video ID from standard YouTube URL', () => {
       expect(extractYouTubeVideoId('https://www.youtube.com/watch?v=abc123')).toBe('abc123');
@@ -31,6 +72,7 @@ describe('Course Media Utils', () => {
   describe('getMediaUris', () => {
     const mockCourseData = {
       name: mockCourseAboutResponse.name,
+      overview: mockCourseAboutResponse.overview,
       media: mockCourseAboutResponse.media,
     };
 
@@ -44,7 +86,7 @@ describe('Course Media Utils', () => {
 
     it('returns empty string for imageUrl when courseImage is missing', () => {
       const dataWithoutImage = {
-        name: mockCourseAboutResponse.name,
+        ...mockCourseData,
         media: {
           courseImage: { uri: '' },
           courseVideo: { uri: mockCourseAboutResponse.media.courseVideo?.uri },
@@ -59,7 +101,7 @@ describe('Course Media Utils', () => {
 
     it('returns empty string for videoUrl when courseVideo is missing', () => {
       const dataWithoutVideo = {
-        name: mockCourseAboutResponse.name,
+        ...mockCourseData,
         media: {
           courseImage: { uri: mockCourseAboutResponse.media.courseImage.uri },
         },
@@ -73,7 +115,7 @@ describe('Course Media Utils', () => {
 
     it('returns empty strings when media object is empty', () => {
       const emptyData = {
-        name: mockCourseAboutResponse.name,
+        ...mockCourseData,
         media: {
           courseImage: { uri: '' },
         },
@@ -87,6 +129,7 @@ describe('Course Media Utils', () => {
 
     it('handles null values in media object', () => {
       const dataWithNulls = {
+        ...mockCourseData,
         media: {
           courseImage: null,
           courseVideo: null,

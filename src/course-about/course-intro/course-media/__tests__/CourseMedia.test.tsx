@@ -14,6 +14,7 @@ import messages from '../messages';
 describe('CourseMedia', () => {
   const mockCourseData = {
     name: mockCourseAboutResponse.name,
+    overview: mockCourseAboutResponse.overview,
     media: mockCourseAboutResponse.media,
   };
 

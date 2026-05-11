@@ -1,4 +1,4 @@
-import type { CourseListSearchResponse, DataTableParams } from '@src/data/course-list-search/types';
+import type { CourseListSearchResponse, DataTableParams, DataTableFilter } from '@src/data/course-list-search/types';
 
 export interface TableColumnFilterChoice {
   name: string;
@@ -21,4 +21,5 @@ export interface CourseCatalogDataTableSlotProps {
   pageIndex: number;
   tableColumns: TableColumn[];
   handleFetchData: (params: DataTableParams) => void;
+  initialFilters?: DataTableFilter[];
 }

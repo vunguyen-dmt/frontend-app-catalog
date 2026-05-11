@@ -5,6 +5,7 @@ import {
 import { useIntl } from '@edx/frontend-platform/i18n';
 
 import noCourseImg from '@src/assets/images/no-course-image.svg';
+import { CATALOG_PREFIX_PATTERN, ORG_DISPLAY_NAMES } from '@src/constants';
 
 import type { CourseCardProps } from './types';
 import messages from './messages';
@@ -22,6 +23,8 @@ export const CourseCard = ({
 }: CourseCardProps) => {
   const intl = useIntl();
   const isExtraSmall = useMediaQuery({ maxWidth: breakpoints.small.maxWidth });
+
+  const displayName = courseName?.replace(CATALOG_PREFIX_PATTERN, '') ?? '';
 
   const startDateDisplay = (courseStartDate || courseAdvertisedStart) ? getStartDateDisplay({
     start: courseStartDate,
@@ -42,15 +45,15 @@ export const CourseCard = ({
       <Card.ImageCap
         src={getFullImageUrl(courseImageUrl)}
         fallbackSrc={noCourseImg}
-        srcAlt={`${courseName} ${courseNumber}`}
+        srcAlt={`${displayName} ${courseNumber}`}
         skeletonDuringImageLoad
       />
       <Card.Header
-        title={courseName}
+        title={displayName}
         subtitle={(
           <>
             <div>{courseNumber}</div>
-            <Badge variant="light">{courseOrg}</Badge>
+            <Badge variant="light">{ORG_DISPLAY_NAMES[courseOrg ?? ''] ?? courseOrg}</Badge>
           </>
         )}
         size="sm"

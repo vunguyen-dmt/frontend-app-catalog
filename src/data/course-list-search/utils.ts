@@ -1,4 +1,4 @@
-import type { DataTableFilter } from './types';
+import type { Aggregations, DataTableFilter } from './types';
 
 /**
  * Checks if a value is valid.
@@ -34,6 +34,7 @@ export const addFiltersToFormData = (
  */
 export const transformDataTableFilters = (
   filters?: Array<DataTableFilter>,
+  aggs?: Aggregations,
 ): Record<string, string[]> => {
   if (!filters) {
     return {};
@@ -47,7 +48,15 @@ export const transformDataTableFilters = (
     }
 
     const values = Array.isArray(value) ? value : [value];
-    values.filter(isValidValue).forEach(v => grouped[id].add(v));
+    const termsMapping = aggs?.[id]?.terms_mapping;
+
+    values.filter(isValidValue).forEach(v => {
+      if (termsMapping && termsMapping[v]) {
+        termsMapping[v].forEach(actual => grouped[id].add(actual));
+      } else {
+        grouped[id].add(v);
+      }
+    });
   });
 
   return Object.fromEntries(

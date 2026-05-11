@@ -38,7 +38,7 @@ export const useCourseListSearch = ({
    * Updates query params and triggers data refetch if params have changed.
    */
   const fetchData = useCallback((newParams: DataTableParams & { searchString?: string }) => {
-    const transformedFilters = transformDataTableFilters(newParams.filters);
+    const transformedFilters = transformDataTableFilters(newParams.filters, data?.aggs);
 
     const transformedParams: CourseListSearchParams = {
       pageSize: newParams.pageSize,
@@ -51,7 +51,7 @@ export const useCourseListSearch = ({
       const hasChanged = JSON.stringify(prevParams) !== JSON.stringify(transformedParams);
       return hasChanged ? transformedParams : prevParams;
     });
-  }, []);
+  }, [data?.aggs]);
 
   return {
     data,

@@ -1,0 +1,4 @@
+{
+  "pgn.DataTable.RowStatus.statusText": "Affichage de {firstRow} - {lastRow} de {itemCount} .",
+  "pgn.DataTable.filtersDropdownTitle": "Filtres"
+}

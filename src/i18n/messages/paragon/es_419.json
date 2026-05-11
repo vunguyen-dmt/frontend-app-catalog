@@ -1,0 +1,10 @@
+{
+  "Hyperlink.externalLinkAltText": "en una nueva pestaña",
+  "Hyperlink.externalLinkTitle": "Se abre en una nueva pestaña",
+  "dropzone.Dropzone.invalidSizeMoreError": "El archivo debe ser menor que {size} .",
+  "pgn.DataTable.filtersDropdownTitle": "Filtros",
+  "pgn.DataTable.paginationLabel": "paginación de tabla",
+  "pgn.Modal.closeButon": "cerrar",
+  "pgn.ProductTour.Checkpoint.page-index-text": "{paso} de {totalSteps}",
+  "pgn.ProductTour.checkpointHeader.close": "Cerrar tour"
+}

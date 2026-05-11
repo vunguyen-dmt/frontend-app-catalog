@@ -11,7 +11,7 @@ import type { UseDebouncedSearchInputProps } from './types';
 export const useDebouncedSearchInput = ({
   searchString,
   handleSearch,
-  debounceDelay = 300,
+  debounceDelay = 800,
 }: UseDebouncedSearchInputProps) => {
   const [searchInput, setSearchInput] = useState(searchString ?? '');
   const deferredSearchInput = useDeferredValue(searchInput);

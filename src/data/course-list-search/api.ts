@@ -35,5 +35,15 @@ export const fetchCourseListSearch = async (params): Promise<CourseListSearchRes
   const { data } = await getAuthenticatedHttpClient()
     .post(getCourseListSearchUrl(), formData);
 
-  return camelCaseObject(data);
+  const { aggs, ...rest } = data;
+  const camelCased = camelCaseObject(rest);
+  const preservedAggs = aggs
+    ? Object.fromEntries(
+      Object.entries(aggs).map(([key, value]: [string, any]) => [
+        key,
+        { ...value, terms: value.terms },
+      ]),
+    )
+    : undefined;
+  return { ...camelCased, aggs: preservedAggs };
 };

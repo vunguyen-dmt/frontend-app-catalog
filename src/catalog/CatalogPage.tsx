@@ -16,17 +16,43 @@ import { useCatalog } from './hooks/useCatalog';
 import messages from './messages';
 import { transformAggregationsToFilterChoices } from './utils';
 
+const URL_FILTER_KEYS = ['org', 'run'] as const;
+
+const parseUrlFilters = (searchParams: URLSearchParams) => {
+  const apiFilters: Record<string, string[]> = {};
+  const dataTableFilters: { id: string; value: string[] }[] = [];
+
+  URL_FILTER_KEYS.forEach(key => {
+    const value = searchParams.get(key);
+    if (value) {
+      const values = value.split(',').map(v => v.trim()).filter(Boolean);
+      apiFilters[key] = values;
+      dataTableFilters.push({ id: key, value: values });
+    }
+  });
+
+  return { apiFilters, dataTableFilters };
+};
+
 const CatalogPage = () => {
   const intl = useIntl();
   const [searchParams, setSearchParams] = useSearchParams();
   const searchQuery = searchParams.get('search_query') || '';
+
+  const { apiFilters, dataTableFilters } = useMemo(() => parseUrlFilters(searchParams), []);
+  const hasUrlFilters = dataTableFilters.length > 0;
+
   const {
     data: courseData,
     isLoading,
     isError,
     fetchData,
     isFetching,
-  } = useCourseListSearch({ searchString: searchQuery });
+  } = useCourseListSearch(
+    hasUrlFilters
+      ? { searchString: searchQuery, filters: apiFilters }
+      : { searchString: searchQuery },
+  );
 
   const {
     pageIndex,
@@ -39,7 +65,7 @@ const CatalogPage = () => {
     handleFetchData,
     resetFilterProgress,
   } = useCatalog({
-    fetchData, courseData, isFetching, searchParams, setSearchParams,
+    fetchData, courseData, isFetching, searchParams, setSearchParams, initialFilters: dataTableFilters,
   });
 
   const { setSearchInput } = useDebouncedSearchInput({
@@ -47,12 +73,6 @@ const CatalogPage = () => {
     handleSearch,
   });
 
-  /**
-   * Determines which data to display in the catalog based on search state and results.
-   * Shows previous course data when:
-   * - User has an active search but no results were found
-   * This provides better UX by showing cached data instead of empty state.
-   */
   const displayData = useMemo(() => {
     const hasSearchResults = (courseData?.results?.length ?? 0) > 0;
     const hasActiveSearch = Boolean(searchString);
@@ -116,6 +136,7 @@ const CatalogPage = () => {
               pageIndex={pageIndex}
               tableColumns={tableColumns}
               handleFetchData={handleFetchData}
+              initialFilters={dataTableFilters}
             />
           </>
         ) : (

@@ -20,6 +20,7 @@ const CourseCatalogDataTableSlot = ({
   pageIndex,
   tableColumns,
   handleFetchData,
+  initialFilters = [],
 }: CourseCatalogDataTableSlotProps) => {
   const intl = useIntl();
   const isMedium = useMediaQuery({ maxWidth: breakpoints.large.maxWidth });
@@ -51,7 +52,7 @@ const CourseCatalogDataTableSlot = ({
         itemCount={displayData?.total || totalCourses}
         pageSize={DEFAULT_PAGE_SIZE}
         pageCount={pageCount}
-        initialState={{ pageSize: DEFAULT_PAGE_SIZE, pageIndex }}
+        initialState={{ pageSize: DEFAULT_PAGE_SIZE, pageIndex, filters: initialFilters }}
         data={displayData?.results}
         columns={tableColumns}
         fetchData={handleFetchData}

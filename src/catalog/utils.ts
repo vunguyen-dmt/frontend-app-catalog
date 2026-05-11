@@ -3,6 +3,7 @@ import { IntlShape } from '@edx/frontend-platform/i18n';
 import capitalize from 'lodash.capitalize';
 
 import type { Aggregations, DataTableFilter } from '@src/data/course-list-search/types';
+import { ORG_DISPLAY_NAMES } from '@src/constants';
 import type { GetPageTitleProps } from './types';
 import messages from './messages';
 
@@ -28,14 +29,20 @@ export const transformAggregationsToFilterChoices = (aggregations: Aggregations 
     org: intl.formatMessage(messages.organizations),
     language: intl.formatMessage(messages.languages),
     modes: intl.formatMessage(messages.courseTypes),
+    run: intl.formatMessage(messages.runs),
   };
 
   return Object.entries(aggregations).map(([key, aggValue]) => {
     const terms = aggValue.terms || {};
     const filterChoices = Object.entries(terms).map(([termKey, count]) => {
-      const displayName = key === 'language'
-        ? getLanguageName(termKey, intl.locale)
-        : capitalize(termKey);
+      let displayName: string;
+      if (key === 'language') {
+        displayName = getLanguageName(termKey, intl.locale);
+      } else if (key === 'org') {
+        displayName = ORG_DISPLAY_NAMES[termKey] ?? termKey;
+      } else {
+        displayName = termKey;
+      }
 
       return {
         name: displayName,

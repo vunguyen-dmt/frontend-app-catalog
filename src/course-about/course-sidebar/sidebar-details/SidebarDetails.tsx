@@ -3,7 +3,7 @@ import { ListView as ListViewIcon } from '@openedx/paragon/icons';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { Link } from 'react-router-dom';
 
-import CourseAboutSidebarCoursePriceSlot from '@src/plugin-slots/CourseAboutSidebarCoursePriceSlot';
+// import CourseAboutSidebarCoursePriceSlot from '@src/plugin-slots/CourseAboutSidebarCoursePriceSlot';
 import { ROUTES } from '@src/routes';
 import type { CourseAboutData } from '../../types';
 import SidebarDetailsItem from './SidebarDetailsItem';
@@ -64,9 +64,9 @@ const SidebarDetails = ({ courseAboutData }: { courseAboutData: CourseAboutData 
             value={detail.value}
           />
         ))}
-      {courseAboutData.coursePrice && (
+      {/* {courseAboutData.coursePrice && (
         <CourseAboutSidebarCoursePriceSlot coursePrice={courseAboutData.coursePrice} />
-      )}
+      )} */}
       {renderPrerequisites()}
       {renderAboutSidebarHtml()}
     </Stack>

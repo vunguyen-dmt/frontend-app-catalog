@@ -1,6 +1,7 @@
 import { Card, Container } from '@openedx/paragon';
 import { getAuthenticatedUser } from '@edx/frontend-platform/auth';
 
+import { CATALOG_PREFIX_PATTERN, ORG_DISPLAY_NAMES } from '@src/constants';
 import type { CourseAboutDataPartial } from '../types';
 import { useEnrollmentActions, useEnrollmentStatus } from './hooks';
 
@@ -9,11 +10,14 @@ export const CourseIntro = ({ courseAboutData }: { courseAboutData: CourseAboutD
 
   const {
     id: courseId,
-    displayOrgWithDefault: courseOrg,
-    name: courseName,
+    displayOrgWithDefault: rawOrg,
+    name: rawName,
     shortDescription,
     ecommerceCheckoutLink,
   } = courseAboutData;
+
+  const courseName = rawName?.replace(CATALOG_PREFIX_PATTERN, '') ?? '';
+  const courseOrg = ORG_DISPLAY_NAMES[rawOrg?.toUpperCase() ?? ''] ?? rawOrg;
 
   const {
     enrollmentError,

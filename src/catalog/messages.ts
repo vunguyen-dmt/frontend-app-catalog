@@ -61,6 +61,11 @@ const messages = defineMessages({
     defaultMessage: 'Course types',
     description: 'Course types filter.',
   },
+  runs: {
+    id: 'category.catalog.filter.runs',
+    defaultMessage: 'Runs',
+    description: 'Runs filter.',
+  },
 });
 
 export default messages;
