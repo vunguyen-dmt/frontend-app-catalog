@@ -43,7 +43,7 @@ const CourseCatalogDataTableSlot = ({
       <DataTable
         showFiltersInSidebar={!isMedium}
         numBreakoutFilters={0}
-        isFilterable={getConfig().ENABLE_COURSE_DISCOVERY}
+        isFilterable={true}
         isSortable
         isPaginated
         manualFilters

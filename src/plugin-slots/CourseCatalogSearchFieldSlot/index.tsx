@@ -27,7 +27,7 @@ const CourseCatalogSearchFieldSlot = ({
         initialSearchValue,
       }}
     >
-      {getConfig().ENABLE_COURSE_DISCOVERY && (
+      {true && (
         <SearchField
           key="search-field"
           className={classNames({
